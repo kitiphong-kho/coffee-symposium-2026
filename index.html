@@ -35,10 +35,6 @@ header.hero{background:var(--green-deep);color:var(--cream);padding:44px 0 36px;
 .kicker{font-family:var(--display);font-style:italic;font-size:24px;margin:0;color:#e4d9b8}
 h1{font-family:var(--display);font-weight:700;font-size:clamp(38px,8vw,64px);line-height:1.02;margin:6px 0 22px;text-wrap:balance}
 h1 em{font-weight:500}
-.facts{display:flex;flex-wrap:wrap;gap:10px 28px;font-size:17px}
-.facts div{display:flex;flex-direction:column}
-.facts span{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#b9c4bb}
-.facts b{font-weight:600}
 
 nav.tabs{position:sticky;top:0;z-index:5;background:var(--paper);border-bottom:1px solid var(--line)}
 nav.tabs .navrow{display:flex;align-items:flex-end;gap:12px;padding-top:8px;padding-bottom:0}
@@ -216,6 +212,26 @@ section[hidden]{display:none}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 @media (max-width:560px){ .session{grid-template-columns:1fr} .session .s-time{margin-top:4px} }
+.co-sub{margin:0 0 16px;font-size:12px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
+.co .cp{display:block;height:56px;width:auto;max-width:100%}
+@media (max-width:560px){ .co .cp{height:auto;width:min(100%,230px)} }
+
+/* --- hero facts with icons --- */
+header.hero{position:relative;overflow:hidden;background:radial-gradient(120% 140% at 100% 0%,rgba(185,138,46,.22) 0%,rgba(185,138,46,0) 45%),radial-gradient(90% 120% at 0% 100%,rgba(63,191,127,.10) 0%,rgba(63,191,127,0) 50%),var(--green-deep)}
+header.hero .wrap{position:relative}
+.facts{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:10px}
+.fact{display:flex}
+.fact > b,.fact a{display:inline-flex;align-items:center}
+.fact{align-items:center;gap:10px;padding:7px 16px 7px 7px;border-radius:999px;background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 1px rgba(255,255,255,.10);font-size:15.5px}
+.fact b{font-weight:600;color:var(--cream)}
+.ic{flex:0 0 auto;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--gold);color:var(--green-deep)}
+.fact.fv{padding:0;background:none;box-shadow:none}
+.fact.fv a{gap:10px;padding:7px 16px 7px 7px;border-radius:999px;background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 1px rgba(255,255,255,.10);color:inherit;text-decoration:none;transition:background .2s,box-shadow .2s}
+.fact.fv a:hover{background:rgba(255,255,255,.13);box-shadow:inset 0 0 0 1px rgba(185,138,46,.7)}
+.fact .go{font-size:12.5px;font-weight:600;letter-spacing:.04em;color:var(--gold);white-space:nowrap}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (max-width:560px){ .fact,.fact.fv a{font-size:14.5px} .fact.fv a b{font-weight:600} .fact.fv,.fact.fv a{width:100%} .fact.fv a{border-radius:20px} }
+.byline{margin:-10px 0 22px;font-size:14px;line-height:1.5;color:#c9d2ca;max-width:80ch}
 </style>
 </head>
 <body>
@@ -225,11 +241,12 @@ section[hidden]{display:none}
     <p class="org">The 5th International Conference on Agriculture and Agro-Industry (ICAAI 2026)<span class="theme">Globalizing Agri-Food Systems for Sustainability and Well-Being</span></p>
     <p class="kicker">Joint Mini-Symposium on</p>
     <h1>“Coffee Quality, Innovation <em>and</em> Trends”</h1>
-    <div class="facts">
-      <div><span>Date</span><b>18 December 2026</b></div>
-      <div><span>Time</span><b>09:00 – 17:00</b></div>
-      <div><span>Venue</span><b>The Heritage Chiang Rai Hotel and Convention, Chiang Rai, Thailand <a class="pin" href="https://www.google.com/maps/place/The+Heritage+Chiang+Rai+Hotel+and+Convention/@19.8805032,99.831333,213m/data=!3m1!1e3!4m10!3m9!1s0x30d70780f8defa2b:0x9dee3f38950dd73c!5m3!1s2027-03-01!4m1!1i2!8m2!3d19.8802575!4d99.8324671!16s%2Fg%2F11f9z412lp?authuser=0&entry=ttu&g_ep=EgoyMDI2MTEyMy4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener noreferrer" aria-label="Open in Google Maps" title="Open in Google Maps"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg></a></b></div>
-    </div>
+    <p class="byline">Organized by Tea and Coffee Institute, Mae Fah Luang University, Thailand and Coffee Quality Research Center (CQC)</p>
+    <ul class="facts">
+      <li class="fact"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></span><span class="sr">Date: </span><b>18 December 2026</b></li>
+      <li class="fact"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></span><span class="sr">Time: </span><b>09:00 – 17:00</b></li>
+      <li class="fact fv"><a href="https://www.google.com/maps/place/The+Heritage+Chiang+Rai+Hotel+and+Convention/@19.8805032,99.831333,213m/data=!3m1!1e3!4m10!3m9!1s0x30d70780f8defa2b:0x9dee3f38950dd73c!5m3!1s2027-03-01!4m1!1i2!8m2!3d19.8802575!4d99.8324671!16s%2Fg%2F11f9z412lp?authuser=0&entry=ttu&g_ep=EgoyMDI2MTEyMy4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener noreferrer" title="Open in Google Maps"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6.5-6.2-6.5-11.2a6.5 6.5 0 0 1 13 0C18.5 14.8 12 21 12 21z"/><circle cx="12" cy="9.8" r="2.3"/></svg></span><span class="sr">Venue: </span><b>The Heritage Chiang Rai Hotel &amp; Convention, Chiang Rai</b><span class="go" aria-hidden="true">Map ↗</span><span class="sr"> (opens Google Maps)</span></a></li>
+    </ul>
   </div>
 </header>
 
@@ -273,7 +290,7 @@ section[hidden]{display:none}
 
 <section class="co" aria-labelledby="co-h">
   <div class="wrap">
-    <h2 id="co-h">Co-organised by</h2>
+    <h2 id="co-h">Co-organized by</h2>
     <img class="conf" src="img/icaai.png" alt="FOHIC &amp; LSS 2026 and ICAAI 2026" width="235" height="240">
     <hr class="co-rule">
     <ul class="logos">
@@ -282,6 +299,9 @@ section[hidden]{display:none}
       <li><img class="wide" src="img/cqc.png" alt="Coffee Quality Research Center (CQC)" width="1084" height="200"></li>
       <li><img class="wide" src="img/sci.png" alt="School of Science, Mae Fah Luang University" width="1137" height="200"></li>
     </ul>
+    <hr class="co-rule">
+    <p class="co-sub">Supported by</p>
+    <img class="cp" src="img/cp.png" alt="CP: Charoen Pokphand, CP for Sustainability, CP Roi Riang Khwam Di" width="810" height="160">
   </div>
 </section>
 
@@ -507,7 +527,7 @@ function renderTalk(t, id, grp){
   cards.push(c); grp.cards.push(c);
 }
 
-var am = sessionHead('Morning session','ICAAI 2026 Plenary','09:00 – 13:00','session-am');
+var am = sessionHead('Morning session','ICAAI 2026 Plenary','09:00 – 11:30','session-am');
 MORNING.forEach(function(t,i){ renderTalk(t,'am-'+(i+1),am); });
 var pm = sessionHead('Afternoon session','Joint Mini-Symposium on “Coffee Quality, Innovation and Trends”','13:00 – 17:00','session-pm');
 TALKS.forEach(function(t,i){ renderTalk(t,'talk-'+(i+1),pm); });
