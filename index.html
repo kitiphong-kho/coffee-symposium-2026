@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Coffee Quality, Innovation and Trends Program</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Source+Sans+3:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: single-column program on cream paper, time rail on the left, talk cards that open to the abstract; speaker directory below. */
+:root{
+  --green:#1d5a43;
+  --green-deep:#12392b;
+  --cream:#f1ece1;
+  --paper:#faf7f0;
+  --ink:#232a26;
+  --muted:#667068;
+  --line:#d6cfbe;
+  --gold:#b98a2e;
+  --display:"Cormorant Garamond","Georgia",serif;
+  --body:"Source Sans 3","Helvetica Neue",Arial,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,"SFMono-Regular",Menlo,monospace;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.55}
+a{color:var(--green)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.wrap{max-width:900px;margin:0 auto;padding:0 20px}
+
+header.hero{background:var(--green-deep);color:var(--cream);padding:44px 0 36px;border-bottom:4px solid var(--gold)}
+.org{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#cfc7b0;margin:0 0 18px}
+.kicker{font-family:var(--display);font-style:italic;font-size:24px;margin:0;color:#e4d9b8}
+h1{font-family:var(--display);font-weight:700;font-size:clamp(38px,8vw,64px);line-height:1.02;margin:6px 0 22px;text-wrap:balance}
+h1 em{font-weight:500}
+.facts{display:flex;flex-wrap:wrap;gap:10px 28px;font-size:17px}
+.facts div{display:flex;flex-direction:column}
+.facts span{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#b9c4bb}
+.facts b{font-weight:600}
+
+nav.tabs{position:sticky;top:0;z-index:5;background:var(--paper);border-bottom:1px solid var(--line)}
+nav.tabs .navrow{display:flex;align-items:flex-end;gap:12px;padding-top:8px;padding-bottom:0}
+.tablist{display:flex;gap:4px}
+.jump{margin-left:auto;align-self:center;display:flex;gap:2px;padding:3px;margin-top:-4px;background:var(--cream);border-radius:999px}
+.jump[hidden]{display:none}
+nav.tabs .jump button{font:inherit;font-size:13.5px;font-weight:600;padding:6px 14px;border:0;border-radius:999px;background:transparent;color:var(--muted);cursor:pointer;transition:background .2s,color .2s}
+nav.tabs .jump button:hover{color:var(--green-deep)}
+nav.tabs .jump button[aria-current="true"]{background:#fff;color:var(--green-deep);box-shadow:0 1px 3px rgba(18,57,43,.12)}
+.session{scroll-margin-top:136px}
+@media (max-width:420px){ nav.tabs .tablist button{padding:10px 10px} nav.tabs .jump button{padding:6px 10px;font-size:13px} nav.tabs .navrow{gap:6px} }
+nav.tabs button{font:inherit;font-weight:600;background:none;border:0;border-bottom:3px solid transparent;padding:10px 16px;color:var(--muted);cursor:pointer}
+nav.tabs button[aria-selected="true"]{color:var(--green);border-bottom-color:var(--green)}
+
+.tools{display:flex;flex-wrap:wrap;gap:10px;margin:24px 0 14px;align-items:center}
+.tools input{flex:1 1 240px;min-width:0;font:inherit;padding:10px 14px;border:1px solid var(--line);border-radius:6px;background:#fff;color:var(--ink)}
+.tools button{font:inherit;font-weight:600;padding:10px 14px;border:1px solid var(--green);background:transparent;color:var(--green);border-radius:6px;cursor:pointer}
+.tools button:hover{background:var(--green);color:#fff}
+.note{font-size:14px;color:var(--muted);margin:0 0 18px}
+
+.talk{display:grid;grid-template-columns:112px 1fr;gap:0 20px;padding:22px 16px;margin:0 -16px;border-radius:14px;transition:background .2s,box-shadow .2s;scroll-margin-top:150px}
+.talk:hover{background:rgba(255,255,255,.5)}
+.time{font-family:var(--mono);font-size:13.5px;font-weight:500;letter-spacing:.01em;color:var(--green);padding-top:8px;line-height:1.3;white-space:nowrap;font-variant-numeric:tabular-nums}
+.time small{display:block;font-family:var(--body);font-size:13px;font-weight:500;color:var(--muted)}
+.body{min-width:0}
+.talk h3{font-family:var(--display);font-size:27px;font-weight:700;line-height:1.12;margin:0 0 4px;color:var(--green-deep);text-wrap:balance}
+.who{margin:0;font-weight:600}
+.aff{margin:0;font-size:14.5px;color:var(--muted)}
+.toggle{margin-top:10px;font:inherit;font-size:14px;font-weight:600;color:var(--green);background:none;border:0;padding:4px 0;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.toggle[disabled]{color:var(--muted);text-decoration:none;cursor:default}
+.abs{margin-top:12px;padding:16px 18px;background:var(--paper);border-left:4px solid var(--gold);border-radius:0 6px 6px 0}
+.abs[hidden]{display:none}
+.abs .authors{font-size:14px;color:var(--muted);margin:0 0 12px}
+.abs p{margin:0 0 10px;max-width:68ch}
+.abs .kw{font-size:14px;color:var(--green-deep);margin:0}
+.break{grid-template-columns:96px 1fr}
+.talk.qa h3{font-size:22px;font-style:italic}
+.talk.hidden,.session.hidden{display:none}
+.session{display:grid;grid-template-columns:1fr auto;align-items:end;gap:2px 16px;margin:44px 0 10px;padding:0 0 14px;border-bottom:1px solid var(--green)}
+.session:first-child{margin-top:8px}
+.session .s-label{grid-column:1/-1;font-size:12px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
+.session h2{margin:0;font-family:var(--display);font-size:clamp(24px,4.4vw,30px);line-height:1.15;color:var(--green-deep);text-wrap:balance}
+.session .s-time{font-family:var(--mono);font-size:13.5px;font-weight:500;color:var(--green);font-variant-numeric:tabular-nums;white-space:nowrap}
+.session + .talk{border-top:0}
+.talk.brk{background:rgba(255,255,255,.45);margin-top:6px;margin-bottom:6px}
+.talk.brk h3{font-size:21px;font-style:italic;color:var(--muted)}
+.empty{padding:30px 0;color:var(--muted);display:none}
+
+.speakers{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px;margin:26px 0 40px}
+.sp{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:18px;display:flex;flex-direction:column;gap:6px}
+.av{width:52px;height:52px;border-radius:50%;background:var(--green);color:var(--cream);display:grid;place-items:center;font-family:var(--display);font-size:22px;font-weight:700;margin-bottom:4px}
+.sp h3{margin:0;font-family:var(--display);font-size:22px;line-height:1.15;color:var(--green-deep)}
+.sp .role{margin:0;font-size:14.5px;color:var(--muted)}
+.sp .slot{margin:6px 0 0;font-size:14px}
+.sp .slot b{color:var(--green)}
+.sp a{font-size:14px;font-weight:600;cursor:pointer}
+
+.venue{margin:26px 0 40px;padding:20px;background:var(--paper);border:1px solid var(--line);border-radius:8px}
+.venue h2{font-family:var(--display);margin:0 0 6px;font-size:28px;color:var(--green-deep)}
+.venue p{margin:4px 0}
+
+
+.co{background:#fff;padding:48px 0 52px}
+.co .wrap{display:flex;flex-direction:column;align-items:center}
+.co h2{display:flex;align-items:center;gap:14px;margin:0 0 28px;font-family:var(--body);font-size:12px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
+.co h2::before,.co h2::after{content:"";width:36px;height:1px;background:var(--line)}
+.co .conf{display:block;height:96px;width:auto}
+.co-rule{width:48px;height:1px;border:0;background:var(--line);margin:28px 0}
+.logos{--h:min(60px,calc((100vw - 40px) / 10.6));display:flex;flex-wrap:nowrap;justify-content:center;align-items:center;gap:calc(var(--h)*.6);margin:0;padding:0;list-style:none}
+.logos li{flex:0 0 auto}
+.logos img{display:block;width:auto;max-width:none}
+.logos .tall{height:var(--h)}
+.logos .wide{height:calc(var(--h)*.6)}
+@media (max-width:560px){.co{padding:36px 0 40px}.co .conf{height:76px}.co-rule{margin:22px 0}}
+.org .theme{display:block;margin-top:4px;font-size:12px;letter-spacing:.1em;color:#b9c4bb}
+.pin{display:inline-grid;place-items:center;width:30px;height:30px;margin-left:6px;vertical-align:middle;border-radius:50%;background:var(--gold);color:var(--green-deep);text-decoration:none}
+.pin:hover{background:var(--cream)}
+
+/* --- star --- */
+.body{position:relative}
+.talk h3{padding-right:44px}
+.talk.brk h3,.talk.qa h3{padding-right:0}
+.star{position:absolute;top:-4px;right:0;width:38px;height:38px;display:grid;place-items:center;border:0;border-radius:50%;background:transparent;color:var(--muted);cursor:pointer}
+.star svg,.mine svg,.sheet-star svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round}
+.star:hover{background:var(--paper);color:var(--gold)}
+.star[aria-pressed="true"]{color:var(--gold)}
+.star[aria-pressed="true"] svg,.mine[aria-pressed="true"] svg,.sheet-star[aria-pressed="true"] svg{fill:currentColor}
+.tools .mine{display:inline-flex;align-items:center;gap:8px;border-color:var(--line);color:var(--ink);background:#fff}
+.tools .mine b{min-width:22px;padding:1px 7px;border-radius:999px;background:var(--cream);font-size:13px;font-weight:600;text-align:center;font-variant-numeric:tabular-nums}
+.tools .mine:hover{background:#fff;color:var(--ink);border-color:var(--gold)}
+.tools .mine[aria-pressed="true"]{background:var(--green);border-color:var(--green);color:#fff}
+.tools .mine[aria-pressed="true"] b{background:rgba(255,255,255,.18);color:#fff}
+.tools .mine[aria-pressed="true"] svg{color:var(--gold)}
+
+/* --- now / next --- */
+.pill{display:inline-flex;align-items:center;gap:6px;margin:0 0 6px;padding:2px 9px;border-radius:999px;font-size:11.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase}
+.pill.now{background:var(--green);color:#fff}
+.pill.next{background:transparent;color:var(--green);box-shadow:inset 0 0 0 1px var(--green)}
+.talk.is-now{background:#fff;box-shadow:inset 3px 0 0 var(--green),0 8px 28px rgba(18,57,43,.08)}
+.talk.is-now .time{color:var(--green-deep)}
+.talk.is-past{opacity:.55}
+.talk.is-past:hover{opacity:1}
+.dot{width:8px;height:8px;border-radius:50%;background:#3fbf7f;box-shadow:0 0 0 0 rgba(63,191,127,.6);animation:pulse 1.8s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(63,191,127,.55)}70%{box-shadow:0 0 0 8px rgba(63,191,127,0)}100%{box-shadow:0 0 0 0 rgba(63,191,127,0)}}
+.live{display:flex;align-items:center;gap:10px;margin:0 0 14px;padding:10px 14px;border-radius:8px;background:var(--green-deep);color:var(--cream);text-decoration:none;font-size:15px}
+.live[hidden]{display:none}
+.live-k{font-size:11.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#9fe0bd}
+#liveText{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.live-go{font-size:13px;font-weight:600;color:var(--gold)}
+
+/* --- bottom sheet (phones) --- */
+.sheet-bg{position:fixed;inset:0;z-index:40;background:rgba(18,57,43,.45);opacity:0;transition:opacity .25s}
+.sheet-bg.open{opacity:1}
+.sheet-bg[hidden],.sheet[hidden]{display:none}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:41;max-height:88%;display:flex;flex-direction:column;background:var(--paper);border-radius:18px 18px 0 0;box-shadow:0 -10px 40px rgba(0,0,0,.18);transform:translateY(100%);transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+.sheet.open{transform:translateY(0)}
+.sheet.dragging{transition:none}
+.sheet-head{padding:8px 20px 14px;border-bottom:1px solid var(--line);touch-action:none;cursor:grab}
+.grab{width:40px;height:5px;border-radius:3px;background:var(--line);margin:4px auto 12px}
+.sheet-meta{font-size:13px;font-weight:600;color:var(--green);font-variant-numeric:tabular-nums}
+.sheet h2{margin:4px 0 6px;font-family:var(--display);font-size:24px;line-height:1.15;color:var(--green-deep);text-wrap:balance}
+.sheet .who{margin:0;font-weight:600}
+.sheet .aff{margin:0;font-size:14px;color:var(--muted)}
+.sheet-actions{display:flex;gap:8px;margin-top:12px}
+.sheet-actions button{font:inherit;font-size:14px;font-weight:600;padding:8px 14px;border-radius:999px;cursor:pointer}
+.sheet-star{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:#fff;color:var(--ink)}
+.sheet-star[aria-pressed="true"]{border-color:var(--gold);color:var(--green-deep)}
+.sheet-star[aria-pressed="true"] svg{color:var(--gold)}
+.sheet-close{margin-left:auto;border:0;background:var(--cream);color:var(--ink)}
+.sheet-body{overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:16px 20px calc(24px + env(safe-area-inset-bottom))}
+.sheet-body .authors{font-size:13.5px;color:var(--muted);margin:0 0 12px}
+.sheet-body p{margin:0 0 12px}
+.sheet-body .kw{font-size:14px;color:var(--green-deep)}
+@media (max-width:640px){ .tools .expand{display:none} }
+@media (prefers-reduced-motion:reduce){ .dot{animation:none} .sheet,.sheet-bg{transition:none} }
+
+/* --- speaker photos --- */
+.spk{display:flex;align-items:center;gap:12px;margin-top:10px}
+.avs{display:flex;flex:0 0 auto}
+.avs img{display:block;width:46px;height:46px;border-radius:50%;object-fit:cover;background:var(--line);border:2px solid var(--cream)}
+.talk:hover .avs img,.talk.is-now .avs img{border-color:#fff}
+.avs img + img{margin-left:-14px}
+.spk-t{min-width:0}
+.sp .ph{display:flex;margin-bottom:8px}
+.sp .ph img{width:92px;height:92px;border-radius:50%;object-fit:cover;background:var(--line)}
+.sheet .spk{margin-top:6px}
+.sheet .avs img{border-color:var(--paper)}
+
+/* --- compact header on scroll --- */
+.mini{display:grid;grid-template-rows:0fr;background:var(--green-deep);color:var(--cream);transition:grid-template-rows .28s ease}
+.mini-in{overflow:hidden;min-height:0}
+.mini-row{display:flex;align-items:center;gap:14px;padding-top:10px;padding-bottom:10px}
+.mini-t{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.25}
+.mini-t b{font-family:var(--display);font-size:19px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mini-t span{font-size:12.5px;color:#b9c4bb;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-variant-numeric:tabular-nums}
+.mini .pin{margin:0;flex:0 0 auto}
+nav.tabs.scrolled .mini{grid-template-rows:1fr}
+nav.tabs.scrolled{box-shadow:0 6px 20px rgba(18,57,43,.08)}
+@media (prefers-reduced-motion:reduce){ .mini{transition:none} }
+footer{background:var(--green-deep);color:#cfc7b0;padding:26px 0;font-size:14px}
+footer p{margin:4px 0}
+footer b{color:var(--cream)}
+section[hidden]{display:none}
+
+@media (max-width:560px){
+  .talk{grid-template-columns:1fr;gap:4px;padding:18px 14px;margin:0 -14px}
+  .time{display:flex;gap:8px;align-items:baseline;padding-top:0}
+  .time small{display:inline}
+  .talk h3{font-size:24px}
+}
+@media print{
+  nav.tabs,.tools,.toggle,.star,.live,.sheet,.sheet-bg{display:none}
+  .abs[hidden]{display:block}
+  header.hero{background:none;color:#000}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media (max-width:560px){ .session{grid-template-columns:1fr} .session .s-time{margin-top:4px} }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="org">The 5th International Conference on Agriculture and Agro-Industry (ICAAI 2026)<span class="theme">Globalizing Agri-Food Systems for Sustainability and Well-Being</span></p>
+    <p class="kicker">Joint Mini-Symposium on</p>
+    <h1>“Coffee Quality, Innovation <em>and</em> Trends”</h1>
+    <div class="facts">
+      <div><span>Date</span><b>18 December 2026</b></div>
+      <div><span>Time</span><b>09:00 – 17:00</b></div>
+      <div><span>Venue</span><b>The Heritage Chiang Rai Hotel and Convention, Chiang Rai, Thailand <a class="pin" href="https://www.google.com/maps/place/The+Heritage+Chiang+Rai+Hotel+and+Convention/@19.8805032,99.831333,213m/data=!3m1!1e3!4m10!3m9!1s0x30d70780f8defa2b:0x9dee3f38950dd73c!5m3!1s2027-03-01!4m1!1i2!8m2!3d19.8802575!4d99.8324671!16s%2Fg%2F11f9z412lp?authuser=0&entry=ttu&g_ep=EgoyMDI2MTEyMy4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener noreferrer" aria-label="Open in Google Maps" title="Open in Google Maps"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg></a></b></div>
+    </div>
+  </div>
+</header>
+
+<nav class="tabs" id="nav" aria-label="Sections">
+  <div class="mini" id="mini" aria-hidden="true">
+    <div class="mini-in">
+      <div class="wrap mini-row">
+        <div class="mini-t"><b>Coffee Quality, Innovation and Trends</b><span>18 Dec 2026 · 09:00–17:00 · The Heritage Chiang Rai</span></div>
+        <a class="pin" id="miniPin" tabindex="-1" href="https://www.google.com/maps/place/The+Heritage+Chiang+Rai+Hotel+and+Convention/@19.8805032,99.831333,213m/data=!3m1!1e3!4m10!3m9!1s0x30d70780f8defa2b:0x9dee3f38950dd73c!5m3!1s2027-03-01!4m1!1i2!8m2!3d19.8802575!4d99.8324671!16s%2Fg%2F11f9z412lp?authuser=0&entry=ttu&g_ep=EgoyMDI2MTEyMy4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener noreferrer" aria-label="Open in Google Maps" title="Open in Google Maps"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg></a>
+      </div>
+    </div>
+  </div>
+  <div class="wrap navrow">
+    <div class="tablist" role="tablist">
+    <button role="tab" id="tab-program" aria-selected="true" aria-controls="program">Program</button>
+    <button role="tab" id="tab-speakers" aria-selected="false" aria-controls="speakers">Speakers</button>
+    </div>
+    <div class="jump" id="jump" role="group" aria-label="Jump to session">
+      <button type="button" data-target="session-am" aria-current="true">Morning</button>
+      <button type="button" data-target="session-pm">Afternoon</button>
+    </div>
+  </div>
+</nav>
+
+<main class="wrap">
+  <section id="program" role="tabpanel" aria-labelledby="tab-program">
+    <div class="tools">
+      <input id="q" type="search" placeholder="Search by title or speaker" aria-label="Search the program">
+      <button id="mine" class="mine" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 3.2l2.6 5.5 6 .7-4.5 4.1 1.2 5.9L12 16.5l-5.3 2.9 1.2-5.9-4.5-4.1 6-.7z"/></svg><span>My schedule</span><b id="mineCount">0</b></button>
+      <button id="expand" class="expand" type="button">Open all abstracts</button>
+    </div>
+    <a class="live" id="live" href="#" hidden><span class="dot" aria-hidden="true"></span><span class="live-k">Now</span><span id="liveText"></span><span class="live-go">Jump</span></a>
+    <div id="list"></div>
+    <p class="empty" id="empty">No talk matches that search.</p>
+  </section>
+
+  <section id="speakers" role="tabpanel" aria-labelledby="tab-speakers" hidden>
+    <div class="speakers" id="spgrid"></div>
+  </section>
+</main>
+
+<section class="co" aria-labelledby="co-h">
+  <div class="wrap">
+    <h2 id="co-h">Co-organised by</h2>
+    <img class="conf" src="img/icaai.png" alt="FOHIC &amp; LSS 2026 and ICAAI 2026" width="235" height="240">
+    <hr class="co-rule">
+    <ul class="logos">
+      <li><img class="tall" src="img/mfu.png" alt="Mae Fah Luang University" width="116" height="200"></li>
+      <li><img class="tall" src="img/tci.png" alt="Tea and Coffee Institute, Mae Fah Luang University" width="286" height="200"></li>
+      <li><img class="wide" src="img/cqc.png" alt="Coffee Quality Research Center (CQC)" width="1084" height="200"></li>
+      <li><img class="wide" src="img/sci.png" alt="School of Science, Mae Fah Luang University" width="1137" height="200"></li>
+    </ul>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p><b>Joint Mini-Symposium on “Coffee Quality, Innovation and Trends”</b></p>
+    <p>Held with FOHIC &amp; LSS 2026 and ICAAI 2026. School of Science, Mae Fah Luang University.</p>
+  </div>
+</footer>
+
+<div class="sheet-bg" id="sheetBg" hidden></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle" hidden>
+  <div class="sheet-head" id="sheetHead">
+    <div class="grab" aria-hidden="true"></div>
+    <div class="sheet-meta" id="sheetMeta"></div>
+    <h2 id="sheetTitle"></h2>
+    <div class="spk"><div class="avs" id="sheetAv"></div><div class="spk-t"><p class="who" id="sheetWho"></p><p class="aff" id="sheetAff"></p></div></div>
+    <div class="sheet-actions">
+      <button type="button" class="sheet-star" id="sheetStar" aria-pressed="false"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 3.2l2.6 5.5 6 .7-4.5 4.1 1.2 5.9L12 16.5l-5.3 2.9 1.2-5.9-4.5-4.1 6-.7z"/></svg><span>Add to My schedule</span></button>
+      <button type="button" class="sheet-close" id="sheetClose">Close</button>
+    </div>
+  </div>
+  <div class="sheet-body" id="sheetBody"></div>
+</div>
+
+<script>
+var TALKS = [
+{
+ time:"13:00 – 13:20", title:"Arabica Coffee (Coffea arabica) Varieties and Market Trends in Taiwan",
+ speaker:"Mr. Jack Wang", aff:"Founder & Chairman, Bean Born Agricultural Technology Co., Ltd. (Taiwan)",
+ authors:"Jack Wang. Chairman, Bean Born Agriculture Technology, Taipei, Taiwan.",
+ abs:[
+ "Specialty coffee has been introduced to the premium market in Asia today. Taiwan’s mature specialty coffee market and highly educated producers provide a setting for examining how innovation and market feedback shape coffee production. This study reported how Taiwanese producers integrate research, sensory evaluation, and market engagement to rapidly refine variety selection, post-harvest processing, and product development.",
+ "Bean Born Agriculture Technology collaborates with National Chung Hsing University and the Biodiversity Research Center, Academia Sinica, to improve post-harvest processing using indigenous Taiwanese yeast strains. In parallel, single nucleotide polymorphism (SNP) genotyping and plant tissue culture are being integrated into a Coffee Breeding Decision-Support Platform drawing on a collection of 135 Coffea arabica varieties maintained in Taiwan.",
+ "An annual nationwide survey collected 300 coffee samples, which underwent descriptive sensory evaluation by more than 30 certified Q Graders. The resulting profiles informed a Taiwan Coffee Variety Flavor Characteristics Poster documenting flavor attributes of commonly cultivated varieties. Survey findings indicated differences in sensory profiles and quality consistency among washed, natural, and honey-processed coffees, although these observational comparisons do not isolate processing effects from varietal and environmental influences. To address humid harvest conditions, producers have adapted tea-industry drying equipment and controlled indoor drying systems to improve processing consistency.",
+ "Two further developments illustrate the integration of genetic authentication and sensory selection. Royal Bean Geisha Estate collaborated with a university-based molecular identification center to authenticate mother plants of the T2722 Panama Geisha lineage and used their scions to graft existing Typica trees across approximately seven hectares. Meanwhile, individual-tree cupping enables producers to select trees with distinctive sensory attributes for subsequent genetic analysis, linking flavor-based selection with varietal identification and germplasm conservation.",
+ "Together, these initiatives illustrate an iterative approach connecting scientific tools, producer experimentation, and sensory feedback. Their market relevance lies in supporting traceable varietal identity, consistent processing, and differentiated estate coffees, while providing a foundation for future breeding and product development."],
+ kw:"Coffea arabica, genetic authentication, post-harvest processing, sensory evaluation, specialty coffee"
+},
+{
+ time:"13:20 – 13:40", title:"Multi-omics Integration of Robusta Coffee in Southern Thailand",
+ speaker:"Assoc. Prof. Ponsit Sathapondecha", aff:"Prince of Songkla University",
+ authors:"P. Yodsawat¹ and P. Sathapondecha¹,²*. ¹Division of Biological Science, Faculty of Science, Prince of Songkla University, Hat Yai, Songkhla, Thailand. ²Research Center for Sustainable Precision Agriculture, Prince of Songkla University, Hat Yai, Songkhla, Thailand.",
+ abs:[
+ "Robusta coffee (Coffea canephora) accounts for approximately 40% of global coffee production and remains a cornerstone of the agricultural economy in Southern Thailand. Emerging evidence from the wine and specialty-coffee industries suggests that the indigenous microbiota inhabiting the plant rhizosphere, shaped by local soil, climate, and host genetics, contributes to the so-called “microbiome terroir” that underpins organoleptic and physico-quality attributes of the harvest. However, the role of rhizosphere microbial communities in C. canephora has received comparatively little attention, particularly across the diverse agro-ecological zones of the Thai South.",
+ "This study had two objectives: (i) to identify and comparatively analyze the rhizosphere bacterial microbiome of Robusta coffee cultivars grown in multiple provinces of Southern Thailand, and (ii) to conduct a meta-analysis linking microbiome composition, coffee genetic identity, soil properties, and metabolites of coffee cherries. Rhizosphere soil samples were collected from Robusta coffee trees of distinct cultivars across eight provincial locations. Bacterial community structure was characterized by 16S rRNA gene amplicon sequencing on the PacBio platform.",
+ "Preliminary results reveal that both alpha and beta diversity metrics differ significantly among sampling locations, indicating that geographic and environmental heterogeneity structures the rhizosphere bacterial community. Moreover, metabolomes from cherry pulps, including diterpenoids and terpene glycosides, were also significantly different across locations. We integrated CLR-transformed microbiome profiles, untargeted metabolomes, plant SNP genotypes, soil properties and fruit morphometric traits from nine locations. SNPs across coffee samples showed the clearest structure, whereas microbiome and metabolome variation was more diffuse. Microbiome and metabolome configurations were significantly but modestly concordant (Procrustes r=0.46, m²=0.785, p=0.045).",
+ "No soil or cherry characteristics variable significantly explained community composition after correction at the group level, although available phosphorus was associated with specific genera. SNP principal components were not significantly correlated with microbial, metabolic or cherry features. These findings suggest that location-specific microbiota is partly coupled to cherry chemistry, while coffee genetics and cherry morphology vary largely independently."],
+ kw:"Soil microbiome, Metabolomes, Genetic diversity, Coffea canephora"
+},
+{
+ time:"13:40 – 14:00", title:"Farm Management, Physiological Responses, and Coffee Quality",
+ speaker:"Asst. Prof. Dr. Nuttapon Khongdee", aff:"Chiang Mai University",
+ authors:"N. Khongdee¹*, I. Tante², Y. Chromkaew², T. Yosen³, K. Khetanun¹ and P. Hemrattrakun². ¹Department of Highland Agriculture and Natural Resources, Faculty of Agriculture, Chiang Mai University. ²Department of Plant and Soil Science, Faculty of Agriculture, Chiang Mai University. ³Central Laboratory, Faculty of Agriculture, Chiang Mai University, Chiang Mai, Thailand.",
+ abs:[
+ "Sustainable farm management practices are essential for maintaining soil fertility, supporting plant physiological performance, and improving coffee bean quality in highland production systems. This study investigated the two-year effects of corn cob biochar application as a soil management practice on soil properties, physiological responses, and bioactive compound accumulation in Arabica coffee (Coffea arabica L.). A field experiment was conducted at Nhong Hoi Highland Agricultural Research Station, Chiang Mai Province, Thailand, with two treatments and five replicates: unamended soil (control) and soil amended with corn cob biochar at 2.5% (w/w), equivalent to 4.8 kg plant⁻¹.",
+ "Biochar application significantly improved soil fertility (P < 0.05), particularly available phosphorus and exchangeable potassium, with exchangeable potassium reaching 601.33 mg kg⁻¹ compared with 354.42 mg kg⁻¹ in the control. Soil organic matter and organic carbon progressively increased, accompanied by sustained microbial respiration over the two-year period. Although plant height and stem diameter showed no significant differences, biochar application significantly increased leaf area and chlorophyll content (SPAD), suggesting improved physiological performance.",
+ "Furthermore, biochar-treated coffee exhibited significantly higher accumulation of key bioactive compounds in the beans (P < 0.05), including catechin (76.77 mg g⁻¹), caffeic acid (8.52 mg g⁻¹), quercetin (1.21 mg g⁻¹), and gallic acid (0.92 mg g⁻¹). These findings suggest that biochar-based soil management can enhance soil fertility and selected physiological traits while promoting the accumulation of quality-related bioactive compounds in highland Arabica coffee beans. Integrating agricultural residue-derived biochar into coffee farm management may provide a sustainable approach to soil improvement and coffee production."],
+ kw:"Arabica coffee; Biochar-based management; Coffee bean quality; Phenolic compounds; Plant physiological responses"
+},
+{
+ time:"14:00 – 14:40", title:"Specialty Coffee Showcase",
+ speaker:"Asst. Prof. Dr. Kitiphong Khongpinitbunjoong · Dr. Sirirung Wongsakul", aff:"Coffee Quality Research Center (CQC), Mae Fah Luang University",
+ authors:"", abs:null, kw:""
+},
+{
+ time:"14:40 – 15:00", title:"Microbial Ecology and Coffee Characteristics",
+ speaker:"Asst. Prof. Dr. Kritsakorn Saninjuk", aff:"Mae Fah Luang University",
+ authors:"", abs:null, kw:""
+},
+{
+ time:"15:00 – 15:20", title:"Coffee Fermentation and Innovation: Advancing Quality and Food Safety",
+ speaker:"Assoc. Prof. Dr. Sukhumaporn Krajangsang", aff:"Srinakharinwirot University",
+ authors:"S. Krajangsang¹*, S. Samosorn², K. Dolsophon², R. Jiamjariyatam², and W. Lorliam¹. ¹Department of Microbiology, Faculty of Science, Srinakharinwirot University, Bangkok, Thailand. ²Department of Chemistry, Faculty of Science, Srinakharinwirot University, Bangkok, Thailand.",
+ abs:[
+ "Microbial fermentation influences coffee flavor, but spontaneous processing can produce inconsistent quality. This research aimed to select indigenous yeast starters, improve their fermentation traits, assess preliminary biosafety, and evaluate their applications in Arabica and Robusta coffee processing. Microorganisms isolated from coffee processing in northern Thailand were screened for pectin degradation, sugar assimilation, and growth in coffee mucilage broth. Selected Wickerhamomyces anomalus strains were subsequently subjected to mutagenesis and characterized for enzyme production and fermentation performance.",
+ "Wild-type YWP1-3 and mutant UV22-2 were assessed using antifungal susceptibility, hemolysis, and intestinal cell cytotoxicity assays before application in fully washed and modified whole-cherry Robusta fermentation. Finally, Arabica fermentation under semi-anaerobic conditions was evaluated using these strains and a Pichia kluyveri mixed culture, with analyses of microbial populations, physicochemical properties, bioactive compounds, volatile profiles, and sensory quality.",
+ "Among 262 microbial isolates, 203 were yeasts and 18 exhibited pectinolytic activity. Arabica coffee fermented with YWP1-3 achieved a cupping score of 84.75, compared with 73.75 for the uninoculated control. Six selected mutants exhibited pectinase activities of 332.35–415.88 U/mL. Mutants UV22-2 and UV22-3 yielded coffees scoring 83.5 ± 1.5 and 82.0 ± 2.14, respectively; UV22-2 also showed higher furfuryl alcohol and furfuryl acetate levels than other samples. Both YWP1-3 and UV22-2 were nonhemolytic, while intestinal cell viability remained relatively high at tested concentrations ≤12.5% v/v.",
+ "In Robusta, modified whole-cherry fermentation generally produced higher sensory scores than fully washed processing, with YWP1-3 enhancing chocolate, raisin, sweetness, and mouthfeel. In semi-anaerobic Arabica fermentation, YWP1-3 and the P. kluyveri mixed culture increased chlorogenic acid concentrations relative to the control, whereas only the mixed culture increased trigonelline. These treatments produced coffees scoring ≥84 points, characterized by bright acidity, enhanced sweetness, and complex aromas.",
+ "These findings support indigenous yeast selection, strain improvement, and tailored fermentation as complementary approaches for enhancing coffee chemical and sensory characteristics. The selected starters offer potential applications in controlled coffee processing, while further safety characterization is required before broader use."],
+ kw:"Coffee fermentation, Yeast starter cultures, Wickerhamomyces anomalus, Biosafety assessment, Sensory quality"
+},
+{
+ time:"15:20 – 15:40", title:"Coffee Under the Light: Synchrotron Insights into Coffee Quality",
+ speaker:"Dr. Nichada Jearanaikoon", aff:"The Synchrotron Light Research Institute (Public Organization)",
+ authors:"N. Jearanaikoon¹*, S. Nawong¹, C. Uthaisar¹, S. Chaiyasit¹, S. Krajangsang², A. Owatworakit³ and R. Sangrayap³. ¹Synchrotron Light Research Institute, Nakhon Ratchasima, Thailand. ²Srinakharinwirot University, Bangkok, Thailand. ³Coffee Quality Research Center, Mae Fah Luang University, Chiang Rai, Thailand.",
+ abs:[
+ "Coffee quality reflects chemical and structural changes that occur during postharvest processing and storage, many of which cannot be assessed from bean appearance alone. This talk reviews the application of synchrotron techniques to coffee research, drawing on case studies of Thai Arabica coffee. Synchrotron radiation Fourier transform infrared microspectroscopy (SR-FTIR) provides chemical fingerprints for comparing postharvest processing methods, drying conditions, and fermentation treatments. Examples include washed, natural, and honey processing, low-temperature, low-humidity drying, and comparisons of fermentation approaches.",
+ "Spectral analysis reveals treatment-related differences in chemical profiles, with partial overlap among some sample groups, illustrating both the usefulness and limitations of chemical fingerprinting. Synchrotron radiation X-ray tomographic microscopy (SR-XTM) visualizes internal pores and air channels in three dimensions, providing complementary insights into bean structure and variability. Research on diamond-like carbon-coated low-density polyethylene packaging is also discussed, including findings of lower oxygen permeation than uncoated polyethylene and observations from accelerated green-coffee storage experiments.",
+ "Together, these examples illustrate how synchrotron measurements can complement conventional analyses and sensory evaluation to inform processing and storage decisions. The talk further explores potential applications to extracts from coffee cherries and green beans, including the characterization of chemical properties, molecular organization, and stability to support value-added product development. Emphasis is placed on selecting suitable techniques, interpreting findings within their limitations, and identifying research opportunities that connect analytical measurements with practical coffee-quality questions."],
+ kw:"Thai Arabica coffee; Synchrotron light; Postharvest processing; Fermentation"
+},
+{
+ time:"15:40 – 16:00", title:"Predicting the Perfect Cup: AI-driven Trends for Coffee Quality Assessment",
+ speaker:"Asst. Prof. Dr. Rattapon Seanrayup", aff:"Mae Fah Luang University",
+ authors:"", abs:null, kw:""
+},
+{
+ time:"16:00 – 16:20", title:"Indonesian Coffee: Culture, Origin and Specialty Trends",
+ speaker:"Assoc. Prof. Dr. Wenny Bekti Sunarharum", aff:"Universitas Brawijaya, Indonesia",
+ authors:"W.B. Sunarharum¹*. ¹Center for Coffee Innovation and Sustainability, Universitas Brawijaya, Malang, Indonesia.",
+ abs:[
+ "Coffee consumption in Indonesia is rising. Domestic use reached an estimated 4.81 million 60-kg bags in the 2025/26 marketing year, about 43% of the 11.3 million bags produced, and chain coffee outlets increased from about 1,000 in 2016 to more than 2,950 in 2019. This narrative review examined how Indonesian coffee culture, consumer interest in specialty coffee and fermentation technology have developed, drawing on peer-reviewed studies and market reports published mainly between 2014 and 2026.",
+ "Drinking practices differ by region. Kopi tubruk, a signature Indonesian brew, is prepared without a filter; kopi khop of West Aceh is served under an inverted glass; Acehnese kopi sanger and kopi tarik are milk-based preparations; kopi joss of Yogyakarta is served with a piece of burning charcoal; and kopi cethe drinkers paint the leftover grounds onto cigarettes. Coffee is also widely sweetened with palm sugar. Few of these practices have been analysed chemically, and the diterpene content of unfiltered brews has not been measured.",
+ "Specialty consumers increasingly value the story behind the cup: traceable origin, cultivation practice, the farmer, post-harvest processing and sensory profile. Fermentation is now a major focus of process innovation, including anaerobic fermentation, carbonic maceration, infused fermentation and inoculation with single or mixed starter cultures. Controlled anaerobic fermentation raised cupping scores by up to 3.8 points, and volatile fingerprinting combined with machine learning identified Indonesian origins with 97% accuracy, which supports origin claims. Among younger consumers, sweetened iced milk coffee (es kopi susu) is a prominent commercial product; six in ten millennial and Generation Z customers reported that they loved it.",
+ "Research on coffee culture, consumer behaviour and fermentation technology continues to expand. Priorities include chemical characterization of heritage brews, the sugar content of iced milk coffee, the microbial safety of experimental fermentation and reproducible markers of geographical origin."],
+ kw:"coffee culture, consumer behavior, coffee fermentation, specialty coffee"
+},
+{
+ time:"16:20 – 16:40", title:"Thai Specialty Coffee: From Origin to the Everyday Cup",
+ speaker:"Mr. Korn Sanguankeaw", aff:"Specialty Coffee Association of Thailand (SCATH) and Roots",
+ authors:"K. Sanguankeaw¹,². ¹Roots, Bangkok, Thailand. ²Specialty Coffee Association of Thailand (SCATH), Bangkok, Thailand.",
+ abs:[
+ "Thailand occupies a distinctive position as both a coffee-producing country and a market with an established café sector. The proximity of coffee cultivation, processing, roasting, retail, and consumption within one national market creates opportunities for exchange between producers and downstream businesses. This presentation offers a practitioner’s perspective on how these connections have shaped the development of Thai specialty coffee.",
+ "The presentation will first outline the evolution of the Thai specialty coffee industry over the past decade. It will then examine coffee entries to the Thai Specialty Coffee Awards (TSCA) over the most recent three to five years, subject to data availability and comparability. The analysis will consider processing approaches, score distributions, including maximum, mean, and median scores, and sensory descriptors among top-ten coffees. Competition entries will be discussed as signals from participating coffees rather than as a complete representation of Thai specialty coffee production.",
+ "The final section will explore the 2026 downstream market, including café price segments, beverage and flavor trends, consumers’ choices across specialty, premium, and mass-market coffee, merchant programming and offers, emerging consumer groups, and search behavior. This section will draw on industry observations and aggregated consumer-market signals. By bringing production and consumption into one discussion, the presentation will consider how interaction between coffee origins and the café market contributes to the character and visibility of Thai specialty coffee."],
+ kw:"Thai specialty coffee; coffee processing; sensory trends; coffee industry; café market"
+},
+{
+ time:"16:40 – 17:00", title:"Q & A", speaker:"", aff:"", authors:"", abs:null, kw:"", qa:true
+}
+];
+
+var PHOTOS = [['jack'],['ponsit'],['nuttapon'],['kitiphong','sirirung'],['kritsakorn'],['sukhumaporn'],['nichada'],['rattapon'],['wenny'],['korn']];
+PHOTOS.forEach(function(p,i){ TALKS[i].photos = p; });
+var SP_PHOTO = ['jack','ponsit','nuttapon','kitiphong','sirirung','kritsakorn','sukhumaporn','nichada','rattapon','wenny','korn'];
+
+var SPEAKERS = [
+ ["Mr. Jack Wang","Founder & Chairman, Bean Born Agricultural Technology Co., Ltd. (Taiwan)",0],
+ ["Assoc. Prof. Ponsit Sathapondecha","Prince of Songkla University",1],
+ ["Asst. Prof. Dr. Nuttapon Khongdee","Chiang Mai University",2],
+ ["Asst. Prof. Dr. Kitiphong Khongpinitbunjoong","Coffee Quality Research Center (CQC), Mae Fah Luang University",3],
+ ["Dr. Sirirung Wongsakul","Coffee Quality Research Center (CQC), Mae Fah Luang University",3],
+ ["Asst. Prof. Dr. Kritsakorn Saninjuk","Mae Fah Luang University",4],
+ ["Assoc. Prof. Dr. Sukhumaporn Krajangsang","Srinakharinwirot University",5],
+ ["Dr. Nichada Jearanaikoon","The Synchrotron Light Research Institute (Public Organization)",6],
+ ["Asst. Prof. Dr. Rattapon Seanrayup","Mae Fah Luang University",7],
+ ["Assoc. Prof. Dr. Wenny Bekti Sunarharum","Universitas Brawijaya, Indonesia",8],
+ ["Mr. Korn Sanguankeaw","Specialty Coffee Association of Thailand (SCATH) and Roots",9]
+];
+
+function el(tag, cls, text){ var e=document.createElement(tag); if(cls) e.className=cls; if(text!==undefined) e.textContent=text; return e; }
+
+var MORNING = [
+ {time:"09:00 – 09:30", title:"Welcome & Opening Remarks", room:"TBA"},
+ {time:"09:30 – 10:15", title:"Keynote Speaker I", speaker:"Speaker to be announced", room:"TBA"},
+ {time:"10:15 – 10:45", title:"Coffee Break · Poster Session · Exhibition", room:"TBA", brk:true},
+ {time:"10:45 – 11:30", title:"Keynote Speaker II", speaker:"Speaker to be announced", room:"TBA"},
+ {time:"11:30 – 13:00", title:"Lunch", room:"TBA", brk:true}
+];
+
+var list = document.getElementById('list');
+var cards = [], sessions = [];
+var STAR_ICON = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 3.2l2.6 5.5 6 .7-4.5 4.1 1.2 5.9L12 16.5l-5.3 2.9 1.2-5.9-4.5-4.1 6-.7z"/></svg>';
+var mobileMQ = window.matchMedia('(max-width:640px)');
+
+/* ---- saved stars (this browser only) ---- */
+var STORE = 'cqit2026-stars', stars = {};
+try { stars = JSON.parse(localStorage.getItem(STORE) || '{}') || {}; } catch(e){ stars = {}; }
+function saveStars(){ try { localStorage.setItem(STORE, JSON.stringify(stars)); } catch(e){} }
+
+function sessionHead(label, title, time, id){
+  var h = el('div','session'); h.id = id;
+  h.appendChild(el('span','s-label',label));
+  h.appendChild(el('h2',null,title));
+  h.appendChild(el('span','s-time',time));
+  list.appendChild(h);
+  var grp = {el:h, cards:[]}; sessions.push(grp); return grp;
+}
+
+function avatars(list){
+  var w = el('div','avs');
+  list.forEach(function(k){ var im = document.createElement('img'); im.src = 'img/sp/'+k+'.jpg'; im.alt = ''; im.width = 46; im.height = 46; im.loading = 'lazy'; im.decoding = 'async'; w.appendChild(im); });
+  return w;
+}
+function mins(hhmm){ var p = hhmm.split(':'); return (+p[0])*60 + (+p[1]); }
+
+function renderTalk(t, id, grp){
+  var card = el('article','talk'+(t.qa?' qa':'')+(t.brk?' brk':''));
+  card.id = id;
+  var parts = t.time.split(' – ');
+  var c = {el:card, t:t, id:id, start:mins(parts[0]), end:mins(parts[1])};
+  var tm = el('div','time'); tm.textContent = t.time.replace(' – ','–');
+  var body = el('div','body');
+  c.pillSlot = el('div'); body.appendChild(c.pillSlot);
+  body.appendChild(el('h3',null,t.title));
+  if(!t.brk && !t.qa){
+    var st = el('button','star'); st.type='button'; st.innerHTML = STAR_ICON;
+    st.setAttribute('aria-label','Add “'+t.title+'” to My schedule');
+    st.addEventListener('click', function(){ toggleStar(c); });
+    body.appendChild(st); c.starBtn = st;
+  }
+  if(t.photos){
+    var row = el('div','spk'); row.appendChild(avatars(t.photos));
+    var tx = el('div','spk-t'); tx.appendChild(el('p','who',t.speaker)); if(t.aff) tx.appendChild(el('p','aff',t.aff));
+    row.appendChild(tx); body.appendChild(row);
+  } else {
+    if(t.speaker) body.appendChild(el('p','who',t.speaker));
+    if(t.aff) body.appendChild(el('p','aff',t.aff));
+  }
+  if(t.room) body.appendChild(el('p','aff','Room: '+t.room));
+  if(t.abs !== undefined && !t.qa){
+    var btn = el('button','toggle', t.abs ? 'Read abstract' : 'Abstract to be announced');
+    btn.type='button';
+    if(t.abs){
+      var box = el('div','abs'); box.hidden = true; box.id='abs-'+id;
+      if(t.authors) box.appendChild(el('p','authors',t.authors));
+      t.abs.forEach(function(p){ box.appendChild(el('p',null,p)); });
+      if(t.kw){ var k=el('p','kw'); k.appendChild(el('b',null,'Keywords: ')); k.appendChild(document.createTextNode(t.kw)); box.appendChild(k); }
+      btn.setAttribute('aria-expanded','false'); btn.setAttribute('aria-controls',box.id);
+      btn.addEventListener('click',function(){
+        if(mobileMQ.matches){ openSheet(c, btn); return; }
+        var open = box.hidden; box.hidden = !open;
+        btn.setAttribute('aria-expanded',String(open));
+        btn.textContent = open ? 'Hide abstract' : 'Read abstract';
+      });
+      body.appendChild(btn); body.appendChild(box);
+      c.box = box; c.toggle = btn;
+    } else { btn.disabled = true; body.appendChild(btn); }
+  }
+  card.appendChild(tm); card.appendChild(body);
+  list.appendChild(card);
+  cards.push(c); grp.cards.push(c);
+}
+
+var am = sessionHead('Morning session','ICAAI 2026 Plenary','09:00 – 13:00','session-am');
+MORNING.forEach(function(t,i){ renderTalk(t,'am-'+(i+1),am); });
+var pm = sessionHead('Afternoon session','Joint Mini-Symposium on “Coffee Quality, Innovation and Trends”','13:00 – 17:00','session-pm');
+TALKS.forEach(function(t,i){ renderTalk(t,'talk-'+(i+1),pm); });
+
+/* ---- stars + filter ---- */
+var mineBtn = document.getElementById('mine'), mineCount = document.getElementById('mineCount');
+var mineOnly = false;
+function toggleStar(c){
+  if(stars[c.id]) delete stars[c.id]; else stars[c.id] = 1;
+  saveStars(); paintStars(); if(mineOnly) applyFilter();
+}
+function paintStars(){
+  var n = 0;
+  cards.forEach(function(c){
+    if(!c.starBtn) return;
+    var on = !!stars[c.id]; if(on) n++;
+    c.starBtn.setAttribute('aria-pressed', String(on));
+    c.starBtn.setAttribute('aria-label', (on ? 'Remove “' : 'Add “') + c.t.title + (on ? '” from My schedule' : '” to My schedule'));
+  });
+  mineCount.textContent = n;
+  if(sheetCard) paintSheetStar();
+}
+mineBtn.addEventListener('click', function(){
+  mineOnly = !mineOnly; mineBtn.setAttribute('aria-pressed', String(mineOnly)); applyFilter();
+});
+
+var q = document.getElementById('q'), empty = document.getElementById('empty');
+function applyFilter(){
+  var s = q.value.trim().toLowerCase(), n = 0;
+  cards.forEach(function(c){
+    var hay = (c.t.title+' '+(c.t.speaker||'')+' '+(c.t.aff||'')).toLowerCase();
+    var show = (!s || (hay.indexOf(s)>-1 && !c.t.qa)) && (!mineOnly || !!stars[c.id]);
+    c.el.classList.toggle('hidden', !show);
+    if(show) n++;
+  });
+  sessions.forEach(function(g){
+    g.el.classList.toggle('hidden', !g.cards.some(function(c){ return !c.el.classList.contains('hidden'); }));
+  });
+  empty.textContent = mineOnly && !s ? 'Your schedule is empty. Tap the star on any talk to add it here.' : 'No talk matches that search.';
+  empty.style.display = n ? 'none' : 'block';
+}
+q.addEventListener('input', applyFilter);
+paintStars();
+
+/* ---- expand all (desktop) ---- */
+var expandBtn = document.getElementById('expand'), allOpen = false;
+expandBtn.addEventListener('click', function(){
+  allOpen = !allOpen;
+  cards.forEach(function(c){
+    if(!c.box) return;
+    c.box.hidden = !allOpen;
+    c.toggle.setAttribute('aria-expanded',String(allOpen));
+    c.toggle.textContent = allOpen ? 'Hide abstract' : 'Read abstract';
+  });
+  expandBtn.textContent = allOpen ? 'Close all abstracts' : 'Open all abstracts';
+});
+
+/* ---- now / next (Bangkok time, event day only) ---- */
+var EVENT_DAY = '2026-12-18';
+var live = document.getElementById('live'), liveText = document.getElementById('liveText');
+function bkk(){
+  var d = window.__NOW ? new Date(window.__NOW) : new Date();
+  var b = new Date(d.getTime() + 7*3600*1000);
+  return { day: b.toISOString().slice(0,10), m: b.getUTCHours()*60 + b.getUTCMinutes() };
+}
+var nowCard = null;
+function paintLive(){
+  var t = bkk(), today = (t.day === EVENT_DAY), nextSet = false;
+  nowCard = null;
+  cards.forEach(function(c){
+    c.el.classList.remove('is-now','is-past'); c.pillSlot.textContent = '';
+    if(!today) return;
+    if(t.m >= c.end){ c.el.classList.add('is-past'); return; }
+    if(t.m >= c.start && t.m < c.end){
+      c.el.classList.add('is-now'); nowCard = c;
+      var p = el('span','pill now'); var d = el('span','dot'); d.setAttribute('aria-hidden','true');
+      p.appendChild(d); p.appendChild(document.createTextNode('Now')); c.pillSlot.appendChild(p);
+      return;
+    }
+    if(!nextSet && t.m < c.start){ nextSet = true; c.pillSlot.appendChild(el('span','pill next','Up next')); if(!nowCard) nowCard = null; }
+  });
+  if(today && nowCard){
+    live.hidden = false; live.href = '#'+nowCard.id;
+    liveText.textContent = nowCard.t.time.replace(' – ','–') + '  ' + nowCard.t.title;
+  } else live.hidden = true;
+}
+live.addEventListener('click', function(e){
+  e.preventDefault(); if(nowCard) nowCard.el.scrollIntoView({behavior:'smooth', block:'center'});
+});
+paintLive();
+setInterval(paintLive, 60000);
+if(nowCard && !location.hash){ setTimeout(function(){ nowCard.el.scrollIntoView({block:'center'}); }, 300); }
+
+/* ---- bottom sheet ---- */
+var sheet = document.getElementById('sheet'), sheetBg = document.getElementById('sheetBg');
+var sheetHead = document.getElementById('sheetHead'), sheetBody = document.getElementById('sheetBody');
+var sheetStar = document.getElementById('sheetStar'), sheetClose = document.getElementById('sheetClose');
+var sheetCard = null, sheetReturn = null;
+function paintSheetStar(){
+  var on = !!stars[sheetCard.id];
+  sheetStar.setAttribute('aria-pressed', String(on));
+  sheetStar.querySelector('span').textContent = on ? 'In My schedule' : 'Add to My schedule';
+}
+function openSheet(c, from){
+  sheetCard = c; sheetReturn = from || null;
+  document.getElementById('sheetMeta').textContent = c.t.time.replace(' – ','–') + (c.t.room ? ' · Room ' + c.t.room : '');
+  document.getElementById('sheetTitle').textContent = c.t.title;
+  var sa = document.getElementById('sheetAv'); sa.innerHTML = '';
+  if(c.t.photos){ var av = avatars(c.t.photos); while(av.firstChild) sa.appendChild(av.firstChild); }
+  sa.hidden = !c.t.photos;
+  document.getElementById('sheetWho').textContent = c.t.speaker || '';
+  document.getElementById('sheetAff').textContent = c.t.aff || '';
+  sheetBody.innerHTML = '';
+  if(c.t.authors) sheetBody.appendChild(el('p','authors',c.t.authors));
+  c.t.abs.forEach(function(p){ sheetBody.appendChild(el('p',null,p)); });
+  if(c.t.kw){ var k=el('p','kw'); k.appendChild(el('b',null,'Keywords: ')); k.appendChild(document.createTextNode(c.t.kw)); sheetBody.appendChild(k); }
+  sheetBody.scrollTop = 0;
+  paintSheetStar();
+  sheet.hidden = false; sheetBg.hidden = false;
+  sheet.style.transform = '';
+  void sheet.offsetWidth;
+  sheet.classList.add('open'); sheetBg.classList.add('open');
+  document.documentElement.style.overflow = 'hidden';
+  sheetClose.focus({preventScroll:true});
+}
+function closeSheet(){
+  if(sheet.hidden) return;
+  sheet.classList.remove('open','dragging'); sheetBg.classList.remove('open');
+  sheet.style.transform = '';
+  document.documentElement.style.overflow = '';
+  var done = function(){ sheet.hidden = true; sheetBg.hidden = true; };
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches) done(); else setTimeout(done, 300);
+  if(sheetReturn) sheetReturn.focus({preventScroll:true});
+  sheetCard = null;
+}
+sheetClose.addEventListener('click', closeSheet);
+sheetBg.addEventListener('click', closeSheet);
+sheetStar.addEventListener('click', function(){ if(sheetCard) toggleStar(sheetCard); });
+document.addEventListener('keydown', function(e){ if(e.key === 'Escape') closeSheet(); });
+mobileMQ.addEventListener && mobileMQ.addEventListener('change', function(){ if(!mobileMQ.matches) closeSheet(); });
+
+/* drag the header down to dismiss */
+var dragY = null, dragDy = 0;
+sheetHead.addEventListener('pointerdown', function(e){
+  if(e.target.closest('button')) return;
+  dragY = e.clientY; dragDy = 0; sheet.classList.add('dragging');
+  sheetHead.setPointerCapture(e.pointerId);
+});
+sheetHead.addEventListener('pointermove', function(e){
+  if(dragY === null) return;
+  dragDy = Math.max(0, e.clientY - dragY);
+  sheet.style.transform = 'translateY(' + dragDy + 'px)';
+});
+function endDrag(){
+  if(dragY === null) return;
+  dragY = null; sheet.classList.remove('dragging');
+  if(dragDy > 90) closeSheet(); else sheet.style.transform = '';
+}
+sheetHead.addEventListener('pointerup', endDrag);
+sheetHead.addEventListener('pointercancel', endDrag);
+
+/* speakers */
+function initials(n){
+  var w = n.replace(/\b(Mr|Dr|Prof|Assoc|Asst)\.?/g,'').trim().split(/\s+/);
+  return (w[0][0] + (w.length>1 ? w[w.length-1][0] : '')).toUpperCase();
+}
+var grid = document.getElementById('spgrid');
+SPEAKERS.forEach(function(s,si){
+  var t = TALKS[s[2]];
+  var c = el('article','sp');
+  var ph = el('div','ph'); var im = document.createElement('img'); im.src='img/sp/'+SP_PHOTO[si]+'.jpg'; im.alt='Photo of '+s[0]; im.width=92; im.height=92; im.loading='lazy'; ph.appendChild(im); c.appendChild(ph);
+  c.appendChild(el('h3',null,s[0]));
+  c.appendChild(el('p','role',s[1]));
+  var slot = el('p','slot'); slot.appendChild(el('b',null,t.time.replace(' – ','–')+'  ')); slot.appendChild(document.createTextNode(t.title));
+  c.appendChild(slot);
+  var a = el('a',null,'See in program'); a.tabIndex=0; a.setAttribute('role','button');
+  function go(){ showTab('program'); var target=document.getElementById('talk-'+(s[2]+1)); if(target) target.scrollIntoView({behavior:'smooth',block:'start'}); }
+  a.addEventListener('click',go);
+  a.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); go(); }});
+  c.appendChild(a);
+  grid.appendChild(c);
+});
+
+/* compact header */
+(function(){
+  var nav = document.getElementById('nav'), mini = document.getElementById('mini'), pin = document.getElementById('miniPin');
+  var hero = document.querySelector('header.hero');
+  function set(on){
+    nav.classList.toggle('scrolled', on);
+    mini.setAttribute('aria-hidden', String(!on)); pin.tabIndex = on ? 0 : -1;
+  }
+  if('IntersectionObserver' in window){
+    new IntersectionObserver(function(e){ set(!e[0].isIntersecting); }, {threshold:0}).observe(hero);
+  } else {
+    window.addEventListener('scroll', function(){ set(hero.getBoundingClientRect().bottom < 0); }, {passive:true});
+  }
+})();
+
+/* jump to session + scrollspy */
+(function(){
+  var jump = document.getElementById('jump'), btns = jump.querySelectorAll('button');
+  var nav = document.getElementById('nav');
+  function mark(id){ btns.forEach(function(b){ if(b.dataset.target === id) b.setAttribute('aria-current','true'); else b.removeAttribute('aria-current'); }); }
+  btns.forEach(function(b){
+    b.addEventListener('click', function(){
+      var target = document.getElementById(b.dataset.target);
+      if(target.classList.contains('hidden')){
+        q.value = ''; if(mineOnly){ mineOnly = false; mineBtn.setAttribute('aria-pressed','false'); } applyFilter();
+      }
+      target.scrollIntoView({behavior:'smooth', block:'start'}); mark(b.dataset.target);
+    });
+  });
+  var ticking = false;
+  function spy(){
+    ticking = false;
+    var line = nav.getBoundingClientRect().bottom + 120, cur = 'session-am';
+    ['session-am','session-pm'].forEach(function(id){
+      var e = document.getElementById(id);
+      if(!e.classList.contains('hidden') && e.getBoundingClientRect().top <= line) cur = id;
+    });
+    if((window.innerHeight + window.scrollY) >= document.documentElement.scrollHeight - 4 && !document.getElementById('session-pm').classList.contains('hidden')) cur = 'session-pm';
+    mark(cur);
+  }
+  window.addEventListener('scroll', function(){ if(!ticking){ ticking = true; requestAnimationFrame(spy); } }, {passive:true});
+  spy();
+})();
+
+/* tabs */
+var tabs = ['program','speakers'];
+function showTab(id){
+  tabs.forEach(function(x){
+    document.getElementById(x).hidden = (x!==id);
+    document.getElementById('tab-'+x).setAttribute('aria-selected', String(x===id));
+  });
+  document.getElementById('jump').hidden = (id !== 'program');
+}
+tabs.forEach(function(x){ document.getElementById('tab-'+x).addEventListener('click',function(){ showTab(x); window.scrollTo({top:0}); }); });
+</script>
+</body>
+</html>
